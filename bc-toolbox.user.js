@@ -2,7 +2,7 @@
 // @name         BC工具箱
 // @name:zh      BC工具箱
 // @namespace    https://github.com/heitaoplay/BC-Toolbox
-// @version      3.4.9
+// @version      3.4.10
 // @description  BC 多功能工具箱 - BC工具箱 (R121 Compatible) + UI 面板 + 角色选择器 + Canvas SVG 图标 + 拖拽排序 + 主题自定义 + 自动解绑女仆
 // @author       heitaoplay
 // @include      /^https:\/\/(www\.)?bondage(projects\.elementfx|-(europe|asia))\.com\/.*/
@@ -30,7 +30,7 @@
     }
     window.__BCToolboxLoaded__ = true;
     let modApi = null;
-    const modversion = "3.4.9";
+    const modversion = "3.4.10";
 
     const rpBtnX    = 955;
     const rpBtnY    = 855;
@@ -448,7 +448,7 @@
             arConfirm:       "解除前先询问",
             arConfirmDesc:   "每次被施加拘束时弹出确认，可选保留或挣脱",
             arEmote:         "自定义瞪视文字",
-            arEmoteDesc:     "可用 {item}（物品名） {restrainer}（施加者），留空用默认",
+            arEmoteDesc:     "可用 {item}（物品名） {restrainer}（施加者）；留空 = 完全静默（不发任何提示）",
             arWhitelist:     "白名单（永不自动解除）",
             arWhitelistDesc: "点击身上穿着的拘束项加入/移出白名单",
             arKeep:          "保留",
@@ -579,7 +579,7 @@
             arConfirm:       "Ask before escaping",
             arConfirmDesc:   "Show a confirm prompt each time a restraint is applied",
             arEmote:         "Custom glare text",
-            arEmoteDesc:     "Use {item} (item name) {restrainer} (applier); blank = default",
+            arEmoteDesc:     "Use {item} (item name) {restrainer} (applier); blank = fully silent (no messages)",
             arWhitelist:     "Whitelist (never auto-remove)",
             arWhitelistDesc: "Click worn restraints to add/remove from whitelist",
             arKeep:          "Keep it",
@@ -1367,6 +1367,15 @@
         } catch (e) { /* ignore */ }
     }
 
+    // BC 聊天里显示的是昵称（Nickname），不是账号实名（Name）。
+    // 表情主语若写死 Player.Name，会出现「Elizabeth glares at …」这种和上下文对不上的人名。
+    function ltDisplayName(C) {
+        try { if (C && C.Nickname && String(C.Nickname).trim()) return String(C.Nickname).trim(); } catch (e) {}
+        try { if (C && C.Name && String(C.Name).trim()) return String(C.Name).trim(); } catch (e) {}
+        try { if (C && C.AccountName && String(C.AccountName).trim()) return String(C.AccountName).trim(); } catch (e) {}
+        return "Someone";
+    }
+
     function ltAntiRestraintEmote(text) {
         if (CurrentScreen !== "ChatRoom" || !text || !text.trim()) return;
         try {
@@ -1375,7 +1384,7 @@
             // BC 才会把这条当「自定义角色动作」渲染。缺了它聊天窗口会显示异常。
             ServerSend("ChatRoomChat", {
                 Type: "Action",
-                Content: Player.Name + " " + text.trim(),
+                Content: ltDisplayName(Player) + " " + text.trim(),
                 Dictionary: [
                     { Tag: 'MISSING TEXT IN "Interface.csv": ', Text: "\u200C" },
                     { SourceCharacter: Player.MemberNumber },
@@ -1425,20 +1434,15 @@
         // 稍微延后发消息并解锁，等客户端渲染完刷新后的外观
         window.setTimeout(function () {
             try {
-                if (anySucceeded && getAntiRestraintAnnounce()) {
-                    const custom = getEscapeEmoteText();
-                    let text;
-                    if (custom && custom.trim()) {
-                        // 全局替换：写「用 {item} 绑住 {item}」时两个占位符都要生效
-                        text = custom.replace(/\{item\}/g, itemName).replace(/\{restrainer\}/g, restrainer || "");
-                    } else {
-                        text = restrainer
-                            ? `glares at ${restrainer} as the ${itemName} falls away.`
-                            : `glares ahead as the ${itemName} falls away.`;
-                    }
+                const custom = getEscapeEmoteText();
+                const hasCustom = !!(custom && custom.trim());
+                // 留空 = 完全静默：既不发房间表情，也不发 [BC] 本地提示（物品照常解除）
+                if (anySucceeded && hasCustom && getAntiRestraintAnnounce()) {
+                    // 全局替换：写「用 {item} 绑住 {item}」时两个占位符都要生效
+                    const text = custom.replace(/\{item\}/g, itemName).replace(/\{restrainer\}/g, restrainer || "");
                     ltAntiRestraintEmote(text);
                 }
-                if (anySucceeded && typeof ChatRoomSendLocal === 'function') {
+                if (anySucceeded && hasCustom && typeof ChatRoomSendLocal === 'function') {
                     ChatRoomSendLocal(t('arEscaped', { item: itemName }));
                 }
             } catch (e) { /* ignore */ }
