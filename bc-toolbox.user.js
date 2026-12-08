@@ -2,7 +2,7 @@
 // @name         BC工具箱
 // @name:zh      BC工具箱
 // @namespace    https://github.com/heitaoplay/BC-Toolbox
-// @version      3.4.10
+// @version      3.4.11
 // @description  BC 多功能工具箱 - BC工具箱 (R121 Compatible) + UI 面板 + 角色选择器 + Canvas SVG 图标 + 拖拽排序 + 主题自定义 + 自动解绑女仆
 // @author       heitaoplay
 // @include      /^https:\/\/(www\.)?bondage(projects\.elementfx|-(europe|asia))\.com\/.*/
@@ -30,7 +30,7 @@
     }
     window.__BCToolboxLoaded__ = true;
     let modApi = null;
-    const modversion = "3.4.10";
+    const modversion = "3.4.11";
 
     const rpBtnX    = 955;
     const rpBtnY    = 855;
@@ -4342,8 +4342,26 @@
     // ════════════════════════════════════════════════════════════════════════
     const BCX_MOD_ID = "BC工具箱"; // 必须与 bcModSdk.registerMod 注册的 name 一致
 
+    // goandwait 专用：BCX 官方背景名清单（src/generated/backgroundList.json）
+    // 官方要求 argv[1] 必须是这里的某一项（大小写不敏感），手输极易拼错，故做下拉。
+    const BCX_BACKGROUNDS = "AbandonedBuilding AbandonedSideRoom AlchemistOffice AmandaCollarIntro AmandaIntro AncientRuins AsylumBedroom AsylumEntrance AsylumGGTSRoom AsylumGGTSRoomAlert AsylumMeeting AsylumTherapy BDSMRoomBlue BDSMRoomPurple BDSMRoomRed BackAlley BalconyNight Bar BarRestaurant Beach BeachCafe BeachHotel BeachSunset Bedroom BondageBedChamber Boudoir BoutiqueBack BoutiqueMain BrickWall CaptainCabin Casino1 Castle Cell Cellar CeremonialVenue ChillRoom ClubCardLounge ClubCardPlayBoard1 CollegeCafeteria CollegeCafeteria2 CollegeClass1 CollegeClass2 CollegeClass3 CollegeConcertStage CollegeDetention CollegeEntrance CollegeHall1 CollegeHall2 CollegeHall3 CollegePool CollegeShowerRoom CollegeSportsGround CollegeStaffRoom CollegeTeacherLounge CollegeTeacherLounge2 CollegeTennis CollegeTennisPlay CollegeTheater CommercialStreetNight1 Confessions CosyChalet CozyLivingRoom CraftingWorkshop CreepyBasement DeepForest Desert DesolateVillage DiningRoom Dressing Dungeon DungeonRuin DystopianCity EgyptianExhibit EgyptianTomb EmptyWarehouse ForestCave ForestPath Gambling GardenCafe1 Gardens Gymnasium HeavenEntrance HellEntrance HorseStable HorseStableLight HotelBedroom HotelBedroom2 HotelBedroom3 HouseBasement1 HouseBasement2 HouseBasement3 HouseInterior1 HouseInterior2 HouseInterior3 HouseInterior4 HypnoSpiral2 HypnoticSpiral IndoorPool Industrial Infiltration Interrogation1 Introduction JungleTemple Kennels KidnapLeague Kitchen1 Kitchen2 LatexRoom LeatherChamber LingerieShop LockerRoom LostVages LoungePiano1 Magic MagicSchoolEscape MagicSchoolLaboratory MaidCafe MaidQuarters MainHall Management MedinaMarket MiddletownSchool MovieStudio NightClub Nursery Office1 Office2 OldFarm Onsen OutdoorPool OutdoorPool2 OutsideCells PaddedCell PaddedCell2 PandoraCell0 PandoraCell1 PandoraCell2 PandoraCell3 PandoraCell4 PandoraCell5 PandoraCell6 ParkDay ParkNight ParkWinter PartyBasement PirateIsland PirateIslandNight PoolBottom Prison PrisonHall Private PublicBath RainyForestPathDay RainyForstPathNight RainyStreetDay RainyStreetNight Ranch ResearchPrep ResearchProgress Restaurant1 Restaurant2 RhythmGame RhythmGameLoading RooftopParty RustySaloon SarahBedroom0 SarahBedroom1 SarahBedroom2 SarahBedroom3 SarahCollarIntro SarahIntro SchoolHallway SchoolHospital SchoolRuins SciFiCell SciFiOutdoors SciFiRed SecretChamber Sheet SheetWhite SheikhPrivate SheikhTent Shibari ShipDeck Shipwreck Shop SlaveMarket SlipperyClassroom SlumApartment SlumCellar SlumRuins SnowyChaletDay SnowyChaletNight SnowyDeepForest SnowyForestPathDay SnowyForestPathNight SnowyLakeNight SnowyStreet SnowyStreetDay1 SnowyStreetDay2 SnowyStreetNight2 SnowyTown1 SnowyTown2 SophieIntro SpaceCaptainBedroom SpookyForest StreetNight StudentBedroom1 SunTemple SynthWave ThroneRoom TiledBathroom UnderwaterOne VaultCorridor Wagons WeddingArch WeddingBeach WeddingRoom WesternStreet White WitchWood WoodenCabin WrestlingRing XmasDay XmasEve Yacht1 Yacht2 Yacht3 grey Orig/Dressing Orig/Entrance Orig/KidnapLeague Orig/Lounge Orig/MaidQuarters Orig/MainHall Orig/Shibari Orig/Shop Orig/buhne-dekorativ-kino-276179 Pandora/Ground/Entrance Pandora/Second/Entrance Pandora/Second/Cell0 Pandora/Second/Cell1 Pandora/Second/Cell2 Pandora/Second/Cell3 Pandora/Second/Cell4 Pandora/Second/Cell5 Pandora/Second/Cell6 Pandora/Second/Fork0 Pandora/Second/Fork1 Pandora/Second/Fork2 Pandora/Second/Fork3 Pandora/Second/Fork4 Pandora/Second/Fork5 Pandora/Second/Fork6 Pandora/Second/Rest0 Pandora/Second/Tunnel0 Pandora/Second/Tunnel1 Pandora/Second/Tunnel2 Pandora/Second/Tunnel3 Pandora/Second/Tunnel4 Pandora/Second/Tunnel5 Pandora/Second/Tunnel6 Pandora/Underground/Entrance Pandora/Underground/Cell0 Pandora/Underground/Cell1 Pandora/Underground/Cell2 Pandora/Underground/Cell3 Pandora/Underground/Cell4 Pandora/Underground/Cell5 Pandora/Underground/Cell6 Pandora/Underground/Fork0 Pandora/Underground/Fork1 Pandora/Underground/Fork2 Pandora/Underground/Fork3 Pandora/Underground/Fork4 Pandora/Underground/Fork5 Pandora/Underground/Fork6 Pandora/Underground/Rest0 Pandora/Underground/Tunnel0 Pandora/Underground/Tunnel1 Pandora/Underground/Tunnel2 Pandora/Underground/Tunnel3 Pandora/Underground/Tunnel4 Pandora/Underground/Tunnel5 Pandora/Underground/Tunnel6".split(" ");
+
+    // 常见背景的中文别名（仅用于列表显示与搜索，真正发给 BCX 的仍是英文原名）
+    const BCX_BG_ZH = {
+        BDSMRoomRed: "红色 BDSM 房", BDSMRoomBlue: "蓝色 BDSM 房", BDSMRoomPurple: "紫色 BDSM 房",
+        BondageBedChamber: "束缚卧房", MainHall: "大厅", Bedroom: "卧室", Dungeon: "地牢",
+        Cell: "牢房", PaddedCell: "软垫牢房", AsylumBedroom: "精神病院卧室", AsylumEntrance: "精神病院入口",
+        HotelBedroom: "酒店客房", Onsen: "温泉", Private: "私密房间", Shibari: "绳缚房",
+        MaidCafe: "女仆咖啡厅", MaidQuarters: "女仆宿舍", NightClub: "夜店", Bar: "酒吧",
+        Beach: "海滩", BeachSunset: "海滩日落", DeepForest: "深林", DeepForestCave: "森林洞穴",
+        Prison: "监狱", SlaveMarket: "奴隶市场", Magic: "魔法房", SynthWave: " synthwave 房",
+        WeddingRoom: "婚礼房", WeddingBeach: "海滩婚礼", XmasDay: "圣诞（白天）", XmasEve: "平安夜",
+        IndoorPool: "室内泳池", OutdoorPool: "室外泳池", LockerRoom: "更衣室", Gymnasium: "健身房",
+        SchoolHallway: "学校走廊", CollegeEntrance: "大学入口", Office1: "办公室", Restaurant1: "餐厅"
+    };
+
     // 指令目录：cat 分类；cmds 指令条目。
-    //   kind: none(无参) | options(固定选项) | duration(时长) | text(单段文本) | textNum(次数+文本) | custom(高级自定义)
+    //   kind: none(无参) | options(固定选项) | duration(时长) | text(单段文本) | textNum(次数+文本) | custom(高级自定义) | goandwait(专用三步表单)
     //   opts: [[英文值, 中文显示], ...]
     const BCX_CMD_CATALOG = [
         { cat: "表情与姿态", cmds: [
@@ -4361,7 +4379,7 @@
             { name: "cell",        zh: "监禁",     kind: "duration", hint: "输入时长，如 30m / 2h（单人牢笼最长 60 分钟）" },
             { name: "asylum",      zh: "精神病院", kind: "duration", hint: "输入时长，如 30m / 2h" },
             { name: "keydeposit",  zh: "钥匙托管", kind: "duration", hint: "输入时长，如 30m / 2h" },
-            { name: "goandwait",   zh: "去等候室", kind: "options", opts: [["public","公共房间"],["private","私人房间"]] },
+            { name: "goandwait",   zh: "前去等待", kind: "goandwait", hint: "让对方离开当前房间并去指定房间等候：选公开/私密 → 选背景 → 填房间名" },
             { name: "servedrinks", zh: "强制服务", kind: "none" },
             { name: "timeleft",    zh: "剩余时间", kind: "none" },
         ]},
@@ -4542,6 +4560,111 @@
         });
     }
 
+    // goandwait 专用三步表单：公开/私密 → 背景名 → 房间名。
+    // BCX 官方 trigger 要求：argv[0]=public|private，argv[1]=背景名（必须在 backgroundList 内），
+    // argv[2...]=房间名（会 join(" ")，只允许字母数字空格，≤20 字符）。
+    function requestGoAndWait() {
+        return new Promise(function (resolve) {
+            const wrap = document.createElement("div");
+            wrap.style.cssText = "display:flex;flex-direction:column;gap:10px;";
+
+            // 1) 公开 / 私密
+            const visLbl = document.createElement("div");
+            visLbl.className = "lt-settings-label";
+            visLbl.textContent = "① 房间类型";
+            wrap.appendChild(visLbl);
+            const visRow = document.createElement("div");
+            visRow.style.cssText = "display:flex;gap:8px;";
+            let visibility = "public";
+            const visBtns = [["public", "公开房间"], ["private", "私密房间"]].map(function (pair, idx) {
+                const b = document.createElement("button");
+                b.className = "lt-nav-btn" + (idx === 0 ? " sel" : "");
+                b.textContent = pair[1];
+                b.onclick = function () {
+                    visibility = pair[0];
+                    visBtns.forEach(function (x) { x.classList.remove("sel"); });
+                    b.classList.add("sel");
+                };
+                visRow.appendChild(b);
+                return b;
+            });
+            wrap.appendChild(visRow);
+
+            // 2) 背景名：可搜索下拉（原生 input + datalist，输入即过滤，免去 200 项滚动）
+            const bgLbl = document.createElement("div");
+            bgLbl.className = "lt-settings-label";
+            bgLbl.textContent = "② 场景背景（输入中文或英文筛选，如 红色 / BDSMRoomRed）";
+            wrap.appendChild(bgLbl);
+            const bgInput = document.createElement("input");
+            bgInput.type = "text";
+            bgInput.setAttribute("list", "lt-bcx-bg-list");
+            bgInput.placeholder = "必填，例如 BDSMRoomRed";
+            bgInput.style.cssText = "width:100%;background:var(--lt-surface,rgba(255,255,255,0.04));border:1px solid var(--lt-border,rgba(255,255,255,0.08));border-radius:10px;color:var(--lt-text,#d8e6f8);padding:10px;font-family:inherit;font-size:13px;box-sizing:border-box;";
+            const dl = document.createElement("datalist");
+            dl.id = "lt-bcx-bg-list";
+            BCX_BACKGROUNDS.forEach(function (bg) {
+                const opt = document.createElement("option");
+                opt.value = bg;
+                opt.label = BCX_BG_ZH[bg] || "";
+                dl.appendChild(opt);
+            });
+            wrap.appendChild(bgInput);
+            wrap.appendChild(dl);
+
+            // 3) 房间名
+            const roomLbl = document.createElement("div");
+            roomLbl.className = "lt-settings-label";
+            roomLbl.textContent = "③ 房间名（BCX 仅接受英文字母/数字/空格，≤20 字符）";
+            wrap.appendChild(roomLbl);
+            const roomInput = document.createElement("input");
+            roomInput.type = "text";
+            roomInput.placeholder = "例如 Wait Room 01（BCX 仅接受英文字母、数字、空格）";
+            roomInput.style.cssText = bgInput.style.cssText;
+            wrap.appendChild(roomInput);
+
+            const errEl = document.createElement("div");
+            errEl.style.cssText = "color:#ff7676;font-size:12px;min-height:14px;";
+            wrap.appendChild(errEl);
+
+            const footer = document.createElement("div");
+            footer.style.cssText = "display:flex;gap:8px;";
+            const cancel = document.createElement("button");
+            cancel.className = "lt-btn lt-btn-secondary";
+            cancel.textContent = t("cancel");
+            const ok = document.createElement("button");
+            ok.className = "lt-btn lt-btn-primary";
+            ok.textContent = t("confirm");
+            footer.appendChild(cancel);
+            footer.appendChild(ok);
+            wrap.appendChild(footer);
+
+            const panel = ltModal("前去等待 · 参数设置", wrap);
+            const finish = function (v) { panel.remove(); resolve(v); };
+            cancel.onclick = function () { finish(null); };
+            ok.onclick = function () {
+                const bgRaw = bgInput.value.trim();
+                // 支持中文别名反查：输入「红色 BDSM 房」也能定位到 BDSMRoomRed
+                let bg = BCX_BACKGROUNDS.find(function (x) { return x.toLowerCase() === bgRaw.toLowerCase(); });
+                if (!bg && bgRaw) {
+                    // 中文别名模糊反查：输「红色」或「BDSM」都能定位到 BDSMRoomRed 一类
+                    const lower = bgRaw.toLowerCase();
+                    const hit = Object.keys(BCX_BG_ZH).find(function (k) {
+                        return BCX_BG_ZH[k].toLowerCase().indexOf(lower) >= 0 ||
+                               k.toLowerCase().indexOf(lower) >= 0;
+                    });
+                    if (hit) bg = hit;
+                }
+                if (!bg) { errEl.textContent = "背景名无效：可输入中文（如 红色）或英文（如 BDSMRoomRed）筛选"; return; }
+                const room = roomInput.value.trim();
+                if (!room) { errEl.textContent = "请填写房间名"; return; }
+                if (!/^[A-Za-z0-9\s]*$/.test(room)) { errEl.textContent = "BCX 房间名不能用中文，请用英文字母或数字"; return; }
+                if (room.length > 20) { errEl.textContent = "房间名不能超过 20 字符"; return; }
+                finish({ visibility: visibility, background: bg, room: room });
+            };
+            bgInput.focus();
+        });
+    }
+
     async function runBcxCmd(targetNum, targetName, c) {
         let args = [];
         if (c.kind === "none") {
@@ -4580,6 +4703,11 @@
             const v = await requestSingle(c.zh, c.hint || "", {});
             if (!v) return;
             args = v.split(/\s+/);
+        } else if (c.kind === "goandwait") {
+            const spec = await requestGoAndWait();
+            if (!spec) return;
+            // 官方 trigger：argv[0]=public/private，argv[1]=background，argv[2..]=房间名（内部 join(" ")）
+            args = [spec.visibility, spec.background].concat(spec.room.split(/\s+/));
         } else {
             return;
         }
